@@ -90,6 +90,25 @@
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
 
+        // ----- CHRONO -----
+        let timer = null   // chrono en cours
+        let reste = 0      // secondes restantes
+        let bon = 0        // bon dossier (mini-jeu du bureau)
+
+        let Fchrono = function (secondes, Fexpire) {
+          clearInterval(timer)
+          reste = secondes
+          $('.chrono').text(reste)
+          timer = setInterval(function () {
+            reste--
+            $('.chrono').text(reste)
+            if (reste <= 0) {
+              clearInterval(timer)
+              $('.ui-dialog-content').on('dialogclose', Fexpire).dialog('close').dialog('destroy').remove()
+            }
+          }, 1000)
+        } //fin Fchrono
+
         // Configuration par défaut pour TOUTES les scènes
         let Fscene8a1 = function () {
           // Stopper précedents sons
