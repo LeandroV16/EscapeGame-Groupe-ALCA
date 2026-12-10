@@ -109,6 +109,57 @@
           }, 1000)
         } //fin Fchrono
 
+        // ----- FINS -----
+        let FsceneSurvie = function () {
+          Fstop()
+          Fplay('son trouvaille.mp3')
+          let shtml = '<div><h3>Fin : Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3><hr/><center><img src="maison.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        let FsceneMonstre = function () {
+          Fstop()
+          Fplay('splash.mp3')
+          let shtml = '<div><h3>Fin : Devenir un monstre. Tu montes dans une pièce délabrée et tu avances pour l\'observer. La porte claque ! Le médecin plaque un chiffon imbibé de chloroforme sur ton visage : c\'était un piège. Tu deviens son cobaye, puis un monstre à ton tour.</h3><hr/><center><img src="monstre.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        let FsceneMonstreTue = function () {
+          Fstop()
+          Fplay('son trouvaille.mp3')
+          let shtml = '<div><h3>Fin : Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin.</h3><hr/><center><img src="sortie.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        let FsceneSauveMonstre = function () {
+          Fstop()
+          Fplay('son trouvaille.mp3')
+          let shtml = '<div><h3>Fin : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3><hr/><center><img src="sauve.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        let FsceneEvasion = function () {
+          Fstop()
+          Fplay('son trouvaille.mp3')
+          let shtml = '<div><h3>Fin : S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3><hr/><center><img src="sortie.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
         // Configuration par défaut pour TOUTES les scènes
         let Fscene8a1 = function () {
           // Stopper précedents sons
