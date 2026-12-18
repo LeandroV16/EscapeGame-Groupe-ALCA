@@ -29,7 +29,6 @@
         // écrire le JQuery ici
         console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
 
-
         let Taille = {
           width: 600,
           height: 600
@@ -40,10 +39,9 @@
           $('#idFX').remove()
         } //fin Fstop
 
-
         // Fplay
         let Fplay = function (Pfile) {
-          let oAudio = $('<audio autoplay  id="idFX"> > <source src="' + Pfile + '"></audio>')
+          let oAudio = $('<audio autoplay  id="idFX">  <source src="' + Pfile + '"></audio>')
           $('body').append(oAudio)
         } //fin Fplay
         let inventaire = null;
@@ -52,7 +50,6 @@
           // Début fonction FstopZIK
           $('#idBTzik').remove()
           $('#idZIK').remove()
-
         } //fin FstopZIK
 
         // FcontinueZIK
@@ -90,7 +87,7 @@
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
 
-        // ----- CHRONO -----
+        // ----- CHRONO
         let timer = null   // chrono en cours
         let reste = 0      // secondes restantes
         let bon = 0        // bon dossier (mini-jeu du bureau)
@@ -109,7 +106,7 @@
           }, 1000)
         } //fin Fchrono
 
-        // ----- FINS -----
+        //  FINS 
         let FsceneSurvie = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
@@ -159,69 +156,20 @@
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
-
-        // Configuration par défaut pour TOUTES les scènes
-        let Fscene8a1 = function () {
-          // Stopper précedents sons
+        let FsceneMort = function () {
           Fstop()
-          // Jouer son 
-          Fplay('splash.mp3')
-
-          let shtml = '<div>'
-          shtml += '<h3>Tu constates une pièce avec une porte qui semble fragile ainsi qu\'une porte en fer au bout du couloir<h3>'
-          shtml += '<hr/>'
-          shtml += '<center><img src="images.jpg"></center>'
-          shtml += '</div>'
-
-          if (inventaire = 'clé') {
-            oBouton = {
-              'essayer d\'ouvrir la porte': function () {$(this).on('dialogclose', FsceneFin).dialog('close').dialog('destroy').remove()},
-
-            }
-          }
-          else {
-            oBouton = {
-
-              'Quelque chose est derrière vous': function () {$(this).on('dialogclose', Fscene8a2).dialog('close').dialog('destroy').remove()},
-            }
-          }
-
-          oOption = {
-            buttons: oBouton,
-            title: 'Action !',
-            show: {effect: 'blind'},
-          }
+          Fplay('son trouvaille.mp3')
+          let shtml = '<div><h3>Fin : Tu t\es fais tué.</h3><hr/><center><img src="sortie.jpg"></center></div>'
+          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
+        // Configuration par défaut pour TOUTES les scènes
 
-        let Fscene8b = function () { // Début Fscene8b
-          // Stopper précedents sons
-          Fstop()
-          // Jouer son 
-          Fplay('splash.mp3')
 
-          let shtml = '<div>'
-          shtml += '<h3>Fin<h3>'
-          shtml += '<hr/>'
-          shtml += '<center><img src="images.jpg"></center>'
-          shtml += '</div>'
 
-          oBouton = {
-            // Bouton recommence
 
-            'recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}
-          }
-
-          oOption = {
-            buttons: oBouton,
-            title: 'Action !',
-            show: {effect: 'blind'},
-
-          }
-
-          $(shtml).dialog(oOption)
-        }
 
         let Fscene8a = function () { // Début Fscene8a
           // Stopper précedents sons
