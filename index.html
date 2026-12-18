@@ -44,7 +44,7 @@
           let oAudio = $('<audio autoplay  id="idFX">  <source src="' + Pfile + '"></audio>')
           $('body').append(oAudio)
         } //fin Fplay
-        let inventaire = null;
+
         // FstopZIK
         let FstopZIK = function () {
           // Début fonction FstopZIK
@@ -86,6 +86,9 @@
           $('body').append(oBT)
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
+
+        //inventaire
+        let inventaire = {}
 
         // ----- CHRONO
         let timer = null   // chrono en cours
@@ -194,11 +197,12 @@
           shtml += '<hr/>'
           shtml += '<center><img src="noir.jpg'
           shtml += '</div>'
-          oBouton = {'esquiver à gauche': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
-          'esquiver à droite': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
-          'esquiver en se baissant': function () {$(this).on('dialogclose', FsceneEvasion).dialog('close').dialog('destroy').remove()},
-          'esquiver en sautant': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
-        }
+          oBouton = {
+            'esquiver à gauche': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
+            'esquiver à droite': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
+            'esquiver en se baissant': function () {$(this).on('dialogclose', FsceneEvasion).dialog('close').dialog('destroy').remove()},
+            'esquiver en sautant': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
+          }
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
@@ -236,7 +240,7 @@
           shtml += '</div>'
           oBouton = {
             'Utiliser l\'antidote': function () {
-              let suite = FsceneMort 
+              let suite = FsceneMort
               if (inventaire.scalpel) suite = FsceneSauveMonstre
               $(this).on('dialogclose', suite).dialog('close').dialog('destroy').remove()
             },
@@ -529,7 +533,7 @@
           Fstop()
           // Jouer son 
           Fplay('son trouvaille.mp3')
-          inventaire = "scalpel"
+          inventaire.scalpel = true 
           let shtml = '<div>'
           shtml += "<h3> Tu trouves un scalpel. Il pourrait t'être utile. <h3>"
           shtml += '<hr/>'
@@ -555,7 +559,7 @@
           Fstop()
           // Jouer son 
           Fplay('son trouvaille.mp3')
-          inventaire = "clé"
+          inventaire.cle = true 
           let shtml = '<div>'
           shtml += "<h3> Tu trouves une clé. Elle pourrait t'être utile. <h3>"
           shtml += '<hr/>'
@@ -704,6 +708,7 @@
         // Debut de Fscene1 
         let Fscene1 = function () { // début Fscene1
           // Stopper le son 
+          inventaire = {}
           Fstop()
           FstopZIK()
           inventaire = null;
