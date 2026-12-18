@@ -90,7 +90,7 @@
         // ----- CHRONO
         let timer = null   // chrono en cours
         let reste = 0      // secondes restantes
-        let bon = 0        // bon dossier (mini-jeu du bureau)
+
 
         let Fchrono = function (secondes, Fexpire) {
           clearInterval(timer)
@@ -107,12 +107,16 @@
         } //fin Fchrono
 
         //  FINS 
+
         let FsceneSurvie = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3><hr/><center><img src="maison.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
@@ -120,9 +124,12 @@
         let FsceneMonstre = function () {
           Fstop()
           Fplay('splash.mp3')
-          let shtml = '<div><h3>Fin : Devenir un monstre. Tu montes dans une pièce délabrée et tu avances pour l\'observer. La porte claque ! Le médecin plaque un chiffon imbibé de chloroforme sur ton visage : c\'était un piège. Tu deviens son cobaye, puis un monstre à ton tour.</h3><hr/><center><img src="monstre.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : on tombe sur une pièce délabrée et on avance dedans pour l’observer. La porte se ferme dans un grand bruit, et le médecin nous pose un chiffon imbibé de chloroforme sur le nez et la bouche. Celui-ci nous a tendu un piège, et finit par nous opérer / utiliser comme cobaye pour ses expériences puis définitivement en monstre..</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
@@ -130,9 +137,12 @@
         let FsceneMonstreTue = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin.</h3><hr/><center><img src="sortie.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
@@ -140,9 +150,12 @@
         let FsceneSauveMonstre = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3><hr/><center><img src="sauve.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
@@ -150,51 +163,336 @@
         let FsceneEvasion = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3><hr/><center><img src="sortie.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
+
         let FsceneMort = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : Tu t\es fais tué.</h3><hr/><center><img src="sortie.jpg"></center></div>'
-          let oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
-          let oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
+          let shtml = '<div><h3>Fin : Tu t\es fais tué.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
         // Configuration par défaut pour TOUTES les scènes
 
-
-
-
-
-        let Fscene8a = function () { // Début Fscene8a
-          // Stopper précedents sons
+        let FsceneEsquive = function () {
           Fstop()
-          // Jouer son 
+          Fplay('splash.mp3')
+          let shtml = '<div><h3>Le monstre percute la porte de plein fouet... puis disparaît bizarrement. La porte est enfoncée juste assez pour que tu puisses passer.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'esquiver à gauche': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
+          'esquiver à droite': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
+          'esquiver en se baissant': function () {$(this).on('dialogclose', FsceneEvasion).dialog('close').dialog('destroy').remove()},
+          'esquiver en sautant': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
+        }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //bout du couloir
+        let FsceneBout = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = '<div><h3>Au bout du couloir, une lourde porte verrouillée mène à l\'extérieur.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {}
+          if (inventaire.cle) {
+            oBouton['Ouvrir la porte avec la clé'] = function () {$(this).on('dialogclose', FsceneEsquive).dialog('close').dialog('destroy').remove()}
+          }
+          else {
+            oBouton['Attirer le monstre pour qu\'il casse la porte'] = function () {$(this).on('dialogclose', FsceneAttirer).dialog('close').dialog('destroy').remove()}
+          }
+          oBouton['Faire demi-tour'] = function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //trouver l'antidote/ sauver le monstre
+        let FsceneIncubateur = function () {
+          Fstop()
+          Fplay('monstre.mp3')
+          inventaire.antidote = true
+          let shtml = '<div><h3>Près de l\'incubateur, un flacon avec une note au crayon rouge :  antidote . Le monstre fait irruption dans la pièce, en furie !</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Utiliser l\'antidote': function () {
+              let suite = FsceneMort 
+              if (inventaire.scalpel) suite = FsceneSauveMonstre
+              $(this).on('dialogclose', suite).dialog('close').dialog('destroy').remove()
+            },
+            'Fuir': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //scène labo
+        let FsceneLabo = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = "<div><h3>Un laboratoire d'expériences chimiques. Au milieu, un énorme incubateur, assez grand pour un monstre, mais vide.</h3>"
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Fouiller vers l\'incubateur': function () {$(this).on('dialogclose', FsceneIncubateur).dialog('close').dialog('destroy').remove()},
+            'Ressortir': function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //suite gauche
+        let FsceneSuiteG = function () {
+          Fstop()
+          let shtml = "<div><h3>Le monstre est parti. Sur le côté, des pièces dont l'une mène à un laboratoire. Tout au bout, une porte.</h3>"
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Entrer dans une pièce ': function () {$(this).on('dialogclose', FsceneLabo).dialog('close').dialog('destroy').remove()},
+            'Aller au bout du couloir': function () {$(this).on('dialogclose', FsceneBout).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //scène blesser le monstre
+        let FsceneMonstreB = function () {
+          Fstop()
           Fplay('splash.mp3')
 
-          let shtml = '<div>'
-          shtml += '<h3>Tu constates une pièce avec une porte qui semble fragile ainsi qu\'une porte en fer au bout du couloir<h3>'
+          let shtml = '<div><h3>Tu as mis un coup dans le monstre qui est parti se cacher.<h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="images.jpg"></center>'
+          shtml += '<center><img src="noir.jpg'
           shtml += '</div>'
+          oBouton = {'Continuer': function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
 
-          oBouton =
-          {
-            'aller dans la pièce': function () {$(this).on('dialogclose', Fscene8a1).dialog('close').dialog('destroy').remove()},
-            'aller inspecter la porte': function () {$(this).on('dialogclose', Fscene8a2).dialog('close').dialog('destroy').remove()},
+        //scène cacher
+        let FsceneMonstreParti = function () {
+          Fstop()
+          Fplay('splash.mp3')
+
+          let shtml = '<div><h3>Caché dans un casier, tu retiens ton souffle. Le monstre passe devant toi, renifle, puis s\'éloigne.<h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Continuer': function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //  Chemin de gauche
+        let FsceneCouloirG = function () {
+          Fstop()
+          Fplay('.mp3')
+          let shtml = '<div><h3>Tu te retrouves dans un long couloir vide bordé de casiers. Derrière toi, des bruits inhumains accélèrent. Vite !</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          shtml += '<p> <b class="chrono"></b> s</p><hr/><center><img src="casiers.jpg"></center>'
+
+          oBouton = {
+            'Se cacher dans un casier': function () {
+              clearInterval(timer)
+              $(this).on('dialogclose', function () {FsceneMonstreParti}).dialog('close').dialog('destroy').remove()
+            },
+            'Se retourner et se battre': function () {
+              clearInterval(timer)
+              let suite = FsceneMort
+              if (inventaire.scalpel) suite = function () {FsceneMonstreC}
+              $(this).on('dialogclose', suite).dialog('close').dialog('destroy').remove()
+            },
+            'Courir': function () {clearInterval(timer); $(this).on('dialogclose', FsceneFin).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+          Fchrono(10, FsceneMort)
+        }
+
+        // Combat monstre/ fin chemin de droite
+        let FsceneMonstreArmes = function () {
+          Fstop()
+          Fplay('monstre.mp3')
+          inventaire.pistolet = true
+          let shtml = '<div><h3>Sur une table, un pistolet chargé et un post-it : « en cas d\'urgence ». Tu le prends, et le monstre fait irruption dans la pièce, en furie !</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Tirer dans la tête': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
+            'Tirer dans le corps': function () {$(this).on('dialogclose', FsceneMonstreTue).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //armureries
+        let FsceneArmes = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = '<div><h3>Tu entres dans une pièce qui ressemble étrangement à une salle des armes. Des tables longent tous les murs.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Prendre l\'arme': function () {$(this).on('dialogclose', FsceneMonstreArmes).dialog('close').dialog('destroy').remove()},
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        // Boucle 
+        let FsceneAscenseur = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = '<div><h3>Vous êtes de retour devant la sortie de la chambre.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Retourner analyser ta chambre': function () {$(this).on('dialogclose', Fscene5a).dialog('close').dialog('destroy').remove()},
+            'Tourner à gauche': function () {$(this).on('dialogclose', FsceneCouloirG).dialog('close').dialog('destroy').remove()},
+            'Tourner à droite': function () {$(this).on('dialogclose', FsceneBureau).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //descendre l'escalier
+        let FsceneDescendre = function () {
+          Fstop()
+          let shtml = '<div><h3>En bas, tu fais face à un ascenseur et à une porte métallique renforcée, ouverte.</h3><hr/>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Prendre l\'ascenseur': function () {$(this).on('dialogclose', FsceneAscenseur).dialog('close').dialog('destroy').remove()},
+            'Entrer par la porte métallique': function () {$(this).on('dialogclose', FsceneArmes).dialog('close').dialog('destroy').remove()},
+            'Remonter': function () {$(this).on('dialogclose', FsceneEscalier).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //scène choix escalier
+        let FsceneEscalier = function () {
+          Fstop()
+          let shtml = '<div><h3>Des escaliers sont collés au bureau. </h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {
+            'Monter': function () {$(this).on('dialogclose', FsceneMonstre).dialog('close').dialog('destroy').remove()},
+            'Descendre': function () {$(this).on('dialogclose', FsceneDescendre).dialog('close').dialog('destroy').remove()},
+            'Faire demi-tour': function () {$(this).on('dialogclose', FsceneBureau).dialog('close').dialog('destroy').remove()}
+          }
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        // scène explicative 
+        let FsceneTrouver = function () {
+          Fstop()
+          Fplay('son trouvaille.mp3')
+          inventaire.dossier = true
+          let shtml = '<div><h3>Tu trouves un dossier « projet mutant ». Une photo montre un bout du monstre... Le docteur entre : tu te caches sous le bureau jusqu\'à ce que ses pas s\'éloignent.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Sortir de ta cachette': function () {$(this).on('dialogclose', FsceneEscalier).dialog('close').dialog('destroy').remove()}}
+          let oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //  Fin Droite- Bureau
+        let FsceneAssomme = function () {
+          Fstop()
+          Fplay('splash.mp3')
+          let shtml = '<div><h3>Le docteur est sur toi. Un coup sur la tête par derrière, tout devient noir...</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="noir.jpg'
+          shtml += '</div>'
+          oBouton = {'Se réveiller...': function () {inventaire = {}; $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()}}
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //   Droite- Bureau/Dossier
+        let FsceneDossiers = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = '<div>'
+          shtml += '<h3> Des pas approchent ! Trouve le bon dossier. </h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="couloir.jpg"></center>'
+          shtml += '</div>'
+          oBouton = {
+
+            'Fouiller dossiers archives': function () {$(this).on('dialogclose', FsceneAssomme).dialog('close').dialog('destroy').remove()},
+            'Fouiller dossiers personnel': function () {$(this).on('dialogclose', FsceneTrouver).dialog('close').dialog('destroy').remove()},
+            'Fouiller dossiers admission': function () {$(this).on('dialogclose', FsceneAssomme).dialog('close').dialog('destroy').remove()},
+            'Fouiller dossiers patient': function () {$(this).on('dialogclose', FsceneAssomme).dialog('close').dialog('destroy').remove()},
 
           }
 
-          oOption = {
-            buttons: oBouton,
-            title: 'Action !',
-            show: {effect: 'blind'},
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
+          oOption = {...oOption, ...Taille};
+          $(shtml).dialog(oOption)
+        }
+
+        //   Droite- Bureau
+        let FsceneBureau = function () {
+          Fstop()
+          Fplay('son porte.mp3')
+          let shtml = '<div>'
+          shtml += '<h3>Tu entres dans un bureau encombré de dossiers. Des casiers sont au bureau.</h3>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="couloir.jpg"></center>'
+          shtml += '</div>'
+          oBouton = {
+
+            'Fouiller les dossiers': function () {$(this).on('dialogclose', Fscene8a).dialog('close').dialog('destroy').remove()},
+            'Faire demi-tour': function () {$(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()},
           }
+
+          oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
         }
@@ -214,8 +512,8 @@
 
           oBouton = {
 
-            'Se diriger vers la gauche': function () {$(this).on('dialogclose', Fscene8a).dialog('close').dialog('destroy').remove()},
-            'Aller à droite vers la porte entrebâillée': function () {$(this).on('dialogclose', Fscene8b).dialog('close').dialog('destroy').remove()},
+            'Se diriger vers la gauche': function () {$(this).on('dialogclose', FsceneCouloirG).dialog('close').dialog('destroy').remove()},
+            'Aller à droite vers la porte entrebâillée': function () {$(this).on('dialogclose', FsceneBureau).dialog('close').dialog('destroy').remove()},
           }
 
           oOption = {
@@ -265,7 +563,6 @@
           shtml += '</div>'
 
           oBouton = {
-            // Bouton recommence
 
             'Sortir de la chambre': function () {$(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()}
           }
@@ -401,36 +698,9 @@
           }
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
-        }// fin Fscene1
-
-
-        // Fin de la Fscene2
-        let FsceneFin = function () {
-          // Stopper le son 
-          Fstop()
-
-
-          let shtml = '<div>'
-          shtml += '<h3>Game Over</h3>'
-          shtml += '<hr/>'
-          shtml += '<center><img src="intro.jpg"></center>'
-          shtml += '</div>'
-
-          oBouton = {
-            'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
-
-          }
-
-          let oOption = {
-            buttons: oBouton,
-            title: "Psyc'hospital",
-            show: {effect: 'blind'},
-          }
-
-          oOption = {...oOption, ...Taille};
-
-          $(shtml).dialog(oOption)
         }
+        // Fin de la Fscene2
+
         // Debut de Fscene1 
         let Fscene1 = function () { // début Fscene1
           // Stopper le son 
