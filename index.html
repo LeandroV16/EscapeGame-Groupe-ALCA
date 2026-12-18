@@ -116,7 +116,7 @@
           Fplay('son trouvaille.mp3')
           let shtml = '<div><h3>Fin : Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -129,7 +129,7 @@
           Fplay('splash.mp3')
           let shtml = '<div><h3>Fin : on tombe sur une pièce délabrée et on avance dedans pour l’observer. La porte se ferme dans un grand bruit, et le médecin nous pose un chiffon imbibé de chloroforme sur le nez et la bouche. Celui-ci nous a tendu un piège, et finit par nous opérer / utiliser comme cobaye pour ses expériences puis définitivement en monstre..</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -142,7 +142,7 @@
           Fplay('son trouvaille.mp3')
           let shtml = '<div><h3>Fin : Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -155,7 +155,7 @@
           Fplay('son trouvaille.mp3')
           let shtml = '<div><h3>Fin : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -168,7 +168,7 @@
           Fplay('son trouvaille.mp3')
           let shtml = '<div><h3>Fin : S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -179,9 +179,9 @@
         let FsceneMort = function () {
           Fstop()
           Fplay('son trouvaille.mp3')
-          let shtml = '<div><h3>Fin : Tu t\es fais tué.</h3>'
+          let shtml = '<div><h3>Fin : Tu t\'es fais tué.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -195,7 +195,7 @@
           Fplay('splash.mp3')
           let shtml = '<div><h3>Le monstre percute la porte de plein fouet... puis disparaît bizarrement. La porte est enfoncée juste assez pour que tu puisses passer.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'esquiver à gauche': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
@@ -214,11 +214,11 @@
           Fplay('son porte.mp3')
           let shtml = '<div><h3>Au bout du couloir, une lourde porte verrouillée mène à l\'extérieur.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {}
           if (inventaire.cle) {
-            oBouton['Ouvrir la porte avec la clé'] = function () {$(this).on('dialogclose', FsceneEsquive).dialog('close').dialog('destroy').remove()}
+            oBouton['Ouvrir la porte avec la clé'] = function () {$(this).on('dialogclose', FsceneEvasion).dialog('close').dialog('destroy').remove()}
           }
           else {
             oBouton['Attirer le monstre pour qu\'il casse la porte'] = function () {$(this).on('dialogclose', FsceneEsquive).dialog('close').dialog('destroy').remove()}
@@ -236,7 +236,7 @@
           inventaire.antidote = true
           let shtml = '<div><h3>Près de l\'incubateur, un flacon avec une note au crayon rouge :  antidote . Le monstre fait irruption dans la pièce, en furie !</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Utiliser l\'antidote': function () {
@@ -257,7 +257,7 @@
           Fplay('son porte.mp3')
           let shtml = "<div><h3>Un laboratoire d'expériences chimiques. Au milieu, un énorme incubateur, assez grand pour un monstre, mais vide.</h3>"
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Fouiller vers l\'incubateur': function () {$(this).on('dialogclose', FsceneIncubateur).dialog('close').dialog('destroy').remove()},
@@ -273,7 +273,7 @@
           Fstop()
           let shtml = "<div><h3>Le monstre est parti. Sur le côté, des pièces dont l'une mène à un laboratoire. Tout au bout, une porte.</h3>"
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Entrer dans une pièce ': function () {$(this).on('dialogclose', FsceneLabo).dialog('close').dialog('destroy').remove()},
@@ -291,7 +291,7 @@
 
           let shtml = '<div><h3>Tu as mis un coup dans le monstre qui est parti se cacher.<h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Continuer': function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
@@ -306,7 +306,7 @@
 
           let shtml = '<div><h3>Caché dans un casier, tu retiens ton souffle. Le monstre passe devant toi, renifle, puis s\'éloigne.<h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Continuer': function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
@@ -317,22 +317,23 @@
         //  Chemin de gauche
         let FsceneCouloirG = function () {
           Fstop()
-          Fplay('.mp3')
+          Fplay('son background.mp3')
           let shtml = '<div><h3>Tu te retrouves dans un long couloir vide bordé de casiers. Derrière toi, des bruits inhumains accélèrent. Vite !</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
+          shtml += '<p> <b class="chrono"></b> s</p><hr/><center><img src="casiers.jpg">'
           shtml += '</div>'
-          shtml += '<p> <b class="chrono"></b> s</p><hr/><center><img src="casiers.jpg"></center>'
+         
 
           oBouton = {
             'Se cacher dans un casier': function () {
               clearInterval(timer)
-              $(this).on('dialogclose', function () {FsceneMonstreParti}).dialog('close').dialog('destroy').remove()
+              $(this).on('dialogclose', FsceneMonstreParti).dialog('close').dialog('destroy').remove()
             },
             'Se retourner et se battre': function () {
               clearInterval(timer)
               let suite = FsceneMort
-              if (inventaire.scalpel) suite = function () {FsceneMonstreB}
+              if (inventaire.scalpel) suite = FsceneMonstreB
               $(this).on('dialogclose', suite).dialog('close').dialog('destroy').remove()
             },
             'Courir': function () {clearInterval(timer); $(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
@@ -350,7 +351,7 @@
           inventaire.pistolet = true
           let shtml = '<div><h3>Sur une table, un pistolet chargé et un post-it : « en cas d\'urgence ». Tu le prends, et le monstre fait irruption dans la pièce, en furie !</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Tirer dans la tête': function () {$(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()},
@@ -367,7 +368,7 @@
           Fplay('son porte.mp3')
           let shtml = '<div><h3>Tu entres dans une pièce qui ressemble étrangement à une salle des armes. Des tables longent tous les murs.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Prendre l\'arme': function () {$(this).on('dialogclose', FsceneMonstreArmes).dialog('close').dialog('destroy').remove()},
@@ -383,7 +384,7 @@
           Fplay('son porte.mp3')
           let shtml = '<div><h3>Vous êtes de retour devant la sortie de la chambre.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Retourner analyser ta chambre': function () {$(this).on('dialogclose', Fscene5a).dialog('close').dialog('destroy').remove()},
@@ -400,7 +401,7 @@
           Fstop()
           let shtml = '<div><h3>En bas, tu fais face à un ascenseur et à une porte métallique renforcée, ouverte.</h3><hr/>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Prendre l\'ascenseur': function () {$(this).on('dialogclose', FsceneAscenseur).dialog('close').dialog('destroy').remove()},
@@ -417,7 +418,7 @@
           Fstop()
           let shtml = '<div><h3>Des escaliers sont collés au bureau. </h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {
             'Monter': function () {$(this).on('dialogclose', FsceneMonstre).dialog('close').dialog('destroy').remove()},
@@ -436,7 +437,7 @@
           inventaire.dossier = true
           let shtml = '<div><h3>Tu trouves un dossier « projet mutant ». Une photo montre un bout du monstre... Le docteur entre : tu te caches sous le bureau jusqu\'à ce que ses pas s\'éloignent.</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Sortir de ta cachette': function () {$(this).on('dialogclose', FsceneEscalier).dialog('close').dialog('destroy').remove()}}
           let oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
@@ -450,7 +451,7 @@
           Fplay('splash.mp3')
           let shtml = '<div><h3>Le docteur est sur toi. Un coup sur la tête par derrière, tout devient noir...</h3>'
           shtml += '<hr/>'
-          shtml += '<center><img src="noir.jpg>'
+          shtml += '<center><img src="noir.jpg></center>'
           shtml += '</div>'
           oBouton = {'Se réveiller...': function () {inventaire = {}; $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
@@ -651,7 +652,7 @@
             {
               text: "Oui",
               click: function () {$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()},
-              classes: {"ui-dialog": "custom-red"}
+              classes: {"ui-button": "custom-red"}
             },
             {
               text: "Non",
