@@ -217,7 +217,7 @@
             oBouton['Ouvrir la porte avec la clé'] = function () {$(this).on('dialogclose', FsceneEsquive).dialog('close').dialog('destroy').remove()}
           }
           else {
-            oBouton['Attirer le monstre pour qu\'il casse la porte'] = function () {$(this).on('dialogclose', FsceneAttirer).dialog('close').dialog('destroy').remove()}
+            oBouton['Attirer le monstre pour qu\'il casse la porte'] = function () {$(this).on('dialogclose', FsceneEsquive).dialog('close').dialog('destroy').remove()}
           }
           oBouton['Faire demi-tour'] = function () {$(this).on('dialogclose', FsceneSuiteG).dialog('close').dialog('destroy').remove()}
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
@@ -328,10 +328,10 @@
             'Se retourner et se battre': function () {
               clearInterval(timer)
               let suite = FsceneMort
-              if (inventaire.scalpel) suite = function () {FsceneMonstreC}
+              if (inventaire.scalpel) suite = function () {FsceneMonstreB}
               $(this).on('dialogclose', suite).dialog('close').dialog('destroy').remove()
             },
-            'Courir': function () {clearInterval(timer); $(this).on('dialogclose', FsceneFin).dialog('close').dialog('destroy').remove()}
+            'Courir': function () {clearInterval(timer); $(this).on('dialogclose', FsceneMort).dialog('close').dialog('destroy').remove()}
           }
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
