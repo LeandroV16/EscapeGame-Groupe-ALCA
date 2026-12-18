@@ -488,7 +488,7 @@
           shtml += '</div>'
           oBouton = {
 
-            'Fouiller les dossiers': function () {$(this).on('dialogclose', Fscene8a).dialog('close').dialog('destroy').remove()},
+            'Fouiller les dossiers': function () {$(this).on('dialogclose', FsceneDossiers).dialog('close').dialog('destroy').remove()},
             'Faire demi-tour': function () {$(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()},
           }
 
@@ -651,7 +651,7 @@
             },
             {
               text: "Non",
-              click: function () {$(this).on('dialogclose', Fscene8a).dialog('close').dialog('destroy').remove()},
+              click: function () {$(this).on('dialogclose', FsceneSurvie).dialog('close').dialog('destroy').remove()},
               classes: {"ui-dialog": "highlight"}
             }
           ]
