@@ -114,7 +114,7 @@
         let FsceneSurvie = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3>'
+          let shtml = '<div><h3>Fin gagné: Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="Refus morphine.jpg"></center>'
           shtml += '</div>'
@@ -127,7 +127,7 @@
         let FsceneMonstre = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : tu tombes sur une pièce délabrée et avance à l\'intérieur pour la fouiller de plus près. La porte claque dans un grand bruit, et le médecin te pose violemment un chiffon imbibé de chloroforme sur le nez et la bouche. Celui-ci t\'a tendu un piège, et finit par t\'opérer et t\'utiliser comme cobaye pour ses expériences puis définitivement en monstre..</h3>'
+          let shtml = '<div><h3>Fin perdue: tu tombes sur une pièce délabrée et avance à l\'intérieur pour la fouiller de plus près. La porte claque dans un grand bruit, et le médecin te pose violemment un chiffon imbibé de chloroforme sur le nez et la bouche. Celui-ci t\'a tendu un piège, et finit par t\'opérer et t\'utiliser comme cobaye pour ses expériences puis définitivement en monstre..</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
           shtml += '</div>'
@@ -140,7 +140,7 @@
         let FsceneMonstreTue = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin, libre, la peur qui te tordait le ventre disparu.</h3>'
+          let shtml = '<div><h3>Fin Gagné: Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin, libre, la peur qui te tordait le ventre disparu.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
           shtml += '</div>'
@@ -153,7 +153,7 @@
         let FsceneSauveMonstre = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
+          let shtml = '<div><h3>Fin Gagné : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
           shtml += '</div>'
@@ -166,7 +166,7 @@
         let FsceneEvasion = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
+          let shtml = '<div><h3>Fin Gagné: S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="finportegauche.png"></center>'
           shtml += '</div>'
@@ -179,7 +179,7 @@
         let FsceneMort = function () {
           Fstop()
           Fplay('Sound Game Over.mp3')
-          let shtml = '<div><h3>Fin : Tu t\'es fait tué.</h3>'
+          let shtml = '<div><h3>Fin Défaite: Tu t\'es fait tué.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
           shtml += '</div>'
@@ -480,6 +480,7 @@
           oOption = {buttons: oBouton, title: 'Action !', show: {effect: 'blind'}}
           oOption = {...oOption, ...Taille};
           $(shtml).dialog(oOption)
+          Fchrono(10, FsceneMort)
         }
 
         //   Droite- Bureau
@@ -702,6 +703,7 @@
         let Fscene1 = function () { // début Fscene1
           // Stopper le son 
           inventaire = {}
+          points = {}
           Fstop()
           FstopZIK()
           let shtml = '<div>'
