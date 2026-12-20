@@ -181,7 +181,7 @@
               Fplay('sonwin.mp3')
               let shtml = '<div><h3>Fin Gagné : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
               shtml += '<hr/>'
-              shtml += '<center><img src="victoire.png.jpg"></center>'
+              shtml += '<center><img src="victoire.png"></center>'
               shtml += Fscore(100)
               shtml += '</div>'
               oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
@@ -195,7 +195,7 @@
               Fplay('sonwin.mp3')
               let shtml = '<div><h3>Fin Gagné: S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
               shtml += '<hr/>'
-              shtml += '<center><img src="victoire.png.png"></center>'
+              shtml += '<center><img src="victoire.png"></center>'
               shtml += Fscore(50)
               shtml += '</div>'
               oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
@@ -263,6 +263,7 @@
               Fstop()
               Fplay('Sound Monster Footstep.mp3')
               inventaire.antidote = true
+              Fgagne('antidote', 15)
               let shtml = '<div><h3>Près de l\'incubateur, un flacon avec une note au crayon rouge :  antidote . Le monstre fait irruption dans la pièce, en furie !</h3>'
               shtml += '<hr/>'
               shtml += '<center><img src="antidote.png"></center>'
@@ -744,6 +745,7 @@
               FstopZIK()
               let shtml = '<div>'
               shtml += '<h3>Jeu réalisé par ALCA</h3>'
+              shtml += '<p>Ton nom : <input id="champNom"></p>'
               shtml += '<hr/>'
               shtml += '<center><img src="intro.jpg"></center>'
               shtml += '</div>'
@@ -753,6 +755,7 @@
                    let saisie = $('#champNom').val()   
                   if (saisie == '') {   
                     nomJoueur = 'Joueur'   
+                    } else {
                     nomJoueur = saisie   
                   }
                   $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()},
@@ -767,7 +770,7 @@
 
               oOption = {...oOption, ...Taille};
 
-              $(shtml).dialog(oOption),
+              $(shtml).dialog(oOption)
               $('#champNom').val(nomJoueur)
             }// fin Fscene1
 
