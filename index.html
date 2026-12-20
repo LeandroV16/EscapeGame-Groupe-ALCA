@@ -29,9 +29,11 @@
         // écrire le JQuery ici
         console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
 
+        //modifcation affichage
         let Taille = {
           width: 600,
           height: 600
+             $(this).append(Finventaire()) 
         };
 
         // Fstop
@@ -88,7 +90,21 @@
         } //fin FplayZIK
 
         //inventaire
+        let nomsObjets = {cle: 'Clé', scalpel: 'Scalpel', antidote: 'Antidote', pistolet: 'Pistolet', dossier: 'Dossier « projet mutant »'}
         let inventaire = {}
+        let Finventaire = function () {
+          let liste = []   // INVENTAIRE : noms des objets possédés
+          for (let k in inventaire) if (inventaire[k]) liste.push(nomsObjets[k] || k)
+          return '<hr/><p class="inventaire"><b>Inventaire :</b> ' + (liste.length ? liste.join(', ') : 'vide') + '</p>'
+
+        // Système de points
+        let points = {}
+        let Fgagne = function (cle, pts) { points[cle] = pts }
+        let Fscore = function (bonus) {
+          let total = bonus
+          for (let k in points) total += points[k]
+          return '<hr/><h3>Score : ' + total + ' points</h3>'
+        }
 
         // ----- CHRONO
         let timer = null   // chrono en cours
@@ -117,6 +133,7 @@
           let shtml = '<div><h3>Fin gagné: Survivre. Tu refuses la morphine, tu serres les dents pendant l\'opération, puis tu rentres chez toi, le poignet plâtré.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="Refus morphine.jpg"></center>'
+          shtml += Fscore(20)
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -130,6 +147,7 @@
           let shtml = '<div><h3>Fin perdue: tu tombes sur une pièce délabrée et avance à l\'intérieur pour la fouiller de plus près. La porte claque dans un grand bruit, et le médecin te pose violemment un chiffon imbibé de chloroforme sur le nez et la bouche. Celui-ci t\'a tendu un piège, et finit par t\'opérer et t\'utiliser comme cobaye pour ses expériences puis définitivement en monstre..</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
+          shtml += Fscore(10)
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -143,6 +161,7 @@
           let shtml = '<div><h3>Fin Gagné: Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin, libre, la peur qui te tordait le ventre disparu.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
+          shtml += Fscore(40)  
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -156,6 +175,7 @@
           let shtml = '<div><h3>Fin Gagné : Sauver le monstre. Tu imbibes le scalpel d\'antidote et tu le plantes dans le bras du monstre. Il hurle, puis se calme : ses traits redeviennent humains. Vous quittez l\'hôpital ensemble.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
+          shtml += Fscore(100)
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -169,6 +189,7 @@
           let shtml = '<div><h3>Fin Gagné: S\'enfuir. Tu sors enfin de l\'hôpital, et tu cours sans te retourner.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="finportegauche.png"></center>'
+          shtml += Fscore(50)
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -182,6 +203,7 @@
           let shtml = '<div><h3>Fin Défaite: Tu t\'es fait tué.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="GameOver.jpg"></center>'
+          shtml += Fscore(0)
           shtml += '</div>'
           oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
           oOption = {buttons: oBouton, title: 'Fin', show: {effect: 'blind'}}
@@ -288,6 +310,7 @@
         let FsceneMonstreB = function () {
           Fstop()
           Fplay('Sound Monster Figth.mp3')
+          Fgagne('combat', 15)
 
           let shtml = '<div><h3>Tu as mis un coup dans le monstre qui est parti se cacher.<h3>'
           shtml += '<hr/>'
@@ -303,6 +326,7 @@
         let FsceneMonstreParti = function () {
           Fstop()
           Fplay('Sound Monster Figth.mp3')
+          Fgagne('cachette', 10) 
 
           let shtml = '<div><h3>Caché dans un casier, tu retiens ton souffle. Le monstre passe devant toi, renifle, puis s\'éloigne.<h3>'
           shtml += '<hr/>'
@@ -349,6 +373,7 @@
           Fstop()
           Fplay('Sound Monster Figth.mp3')
           inventaire.pistolet = true
+          Fgagne('pistolet', 10) 
           let shtml = '<div><h3>Sur une table, un pistolet chargé et un post-it : « en cas d\'urgence ». Tu le prends, et le monstre fait irruption dans la pièce, en furie !</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="ArmurerieMonstre.png"></center>'
@@ -435,6 +460,7 @@
           Fstop()
           Fplay('son trouvaille.mp3')
           inventaire.dossier = true
+          Fgagne('dossier', 15)
           let shtml = '<div><h3>Tu trouves un dossier nommé « projet mutant ». Une photo montre un bout de monstre, mais tu n\'as pas le temps de parcourir davantage le dossier car les pas se rapprochent dangereusement. Le docteur entre et tu te caches sous le bureau juste à temps, jusqu\'à ce que ses pas s\'éloignent.</h3>'
           shtml += '<hr/>'
           shtml += '<center><img src="Dossier monstre.png"></center>'
@@ -537,6 +563,7 @@
           // Jouer son 
           Fplay('son trouvaille.mp3')
           inventaire.scalpel = true 
+          Fgagne('scalpel', 10) 
           let shtml = '<div>'
           shtml += "<h3> Tu trouves un scalpel. Il pourrait t'être utile. </h3>"
           shtml += '<hr/>'
@@ -563,6 +590,7 @@
           // Jouer son 
           Fplay('son trouvaille.mp3')
           inventaire.cle = true 
+           Fgagne('cle', 10)
           let shtml = '<div>'
           shtml += "<h3> Tu trouves une clé. Elle pourrait t'être utile. </h3>"
           shtml += '<hr/>'
