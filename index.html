@@ -93,9 +93,10 @@
             oBT.on('click', FpauseZIK)
           } //fin FplayZIK
 
-        //inventaire
+        //inventaire-nom
         let nomsObjets = {cle: 'Clé', scalpel: 'Scalpel', antidote: 'Antidote', pistolet: 'Pistolet', dossier: 'Dossier « projet mutant »'}
         let inventaire = {}
+        let nomJoueur = ''
         let Finventaire = function () {
             let liste = []   // INVENTAIRE : noms des objets possédés
             for (let k in inventaire) if (inventaire[k]) liste.push(nomsObjets[k] || k)
@@ -107,8 +108,10 @@
             let Fscore = function (bonus) {
               let total = bonus
               for (let k in points) total += points[k]
-              return '<hr/><h3>Score : ' + total + ' points</h3>'
+             return '<hr/><h3>Joueur : ' + nomJoueur + '</h3><h3>Score : ' + total + ' points</h3>'
             }
+
+            
 
             // ----- CHRONO
             let timer = null   // chrono en cours
@@ -164,7 +167,7 @@
               Fplay('sonwin.mp3')
               let shtml = '<div><h3>Fin Gagné: Mort du monstre. Tu tires dans le corps : le monstre s\'effondre. Tu traverses l\'hôpital désormais vide et tu sors enfin, libre, la peur qui te tordait le ventre disparu.</h3>'
               shtml += '<hr/>'
-              shtml += '<center><img src="victoire.png.jpg"></center>'
+              shtml += '<center><img src="victoire.png"></center>'
               shtml += Fscore(40)
               shtml += '</div>'
               oBouton = {'Recommencer': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}}
@@ -746,7 +749,13 @@
               shtml += '</div>'
 
               oBouton = {
-                'Départ': function () {$(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()},
+                'Départ': function () {
+                   let saisie = $('#champNom').val()   
+                  if (saisie == '') {   
+                    nomJoueur = 'Joueur'   
+                    nomJoueur = saisie   
+                  }
+                  $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()},
 
               }
 
@@ -758,7 +767,8 @@
 
               oOption = {...oOption, ...Taille};
 
-              $(shtml).dialog(oOption)
+              $(shtml).dialog(oOption),
+              $('#champNom').val(nomJoueur)
             }// fin Fscene1
 
             Fscene1()
